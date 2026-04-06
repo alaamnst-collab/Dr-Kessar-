@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>Dr. Kessar | عيادة الأسنان</title>
+   <script src="https://cdn.tailwindcss.com"></script>
+   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+   <style>
+       * {
+           font-family: 'Cairo', sans-serif;
+       }
+       
+       :root {
+           --gold: #D4AF37;
+           --gold-light: #F4E4BC;
+           --blue-deep: #0A1628;
+           --blue-royal: #1E3A5F;
+           --white: #FFFFFF;
+       }
+
+       body {
+           background: linear-gradient(135deg, #0A1628 0%, #1E3A5F 50%, #0A1628 100%);
+           min-height: 100vh;
+           overflow-x: hidden;
+       }
+
+       /* Animated Background Particles */
+       .particles {
+           position: fixed;
+           top: 0;
+           left: 0;
+           width: 100%;
+           height: 100%;
+           pointer-events: none;
+           z-index: 0;
+       }
+
+       .particle {
+           position: absolute;
+           width: 4px;
+           height: 4px;
+           background: var(--gold);
+           border-radius: 50%;
+           animation: float 15s infinite;
+           opacity: 0.6;
+       }
+
+       @keyframes float {
+           0%, 100% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+           10% { opacity: 0.6; }
+           90% { opacity: 0.6; }
+           100% { transform: translateY(-100vh) rotate(720deg); opacity: 0; }
+       }
+
+       /* Gold Glow Animation */
+       .gold-glow {
+           animation: goldPulse 3s ease-in-out infinite;
+       }
+
+       @keyframes goldPulse {
+           0%, 100% { box-shadow: 0 0 20px rgba(212, 175, 55, 0.3), 0 0 40px rgba(212, 175, 55, 0.1); }
+           50% { box-shadow: 0 0 40px rgba(212, 175, 55, 0.6), 0 0 80px rgba(212, 175, 55, 0.3); }
+       }
+
+       /* Logo Animation */
+       .logo-container {
+           animation: logoFloat 4s ease-in-out infinite;
+       }
+
+       @keyframes logoFloat {
+           0%, 100% { transform: translateY(0) scale(1); }
+           50% { transform: translateY(-10px) scale(1.02); }
+       }
+
+       .logo-ring {
+           position: absolute;
+           border: 2px solid var(--gold);
+           border-radius: 50%;
+           animation: ringExpand 3s ease-out infinite;
+       }
+
+       @keyframes ringExpand {
+           0% { width: 100%; height: 100%; opacity: 1; }
+           100% { width: 200%; height: 200%; opacity: 0; }
+       }
+
+       /* Service Cards */
+       .service-card {
+           background: linear-gradient(145deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.02) 100%);
+           backdrop-filter: blur(10px);
+           border: 1px solid rgba(212, 175, 55, 0.2);
+           transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+       }
+
+       .service-card:hover {
+           transform: translateY(-10px) scale(1.02);
+           border-color: var(--gold);
+           box-shadow: 0 25px 50px -12px rgba(212, 175, 55, 0.25);
+       }
+
+       .service-card:hover .service-icon {
+           transform: scale(1.1) rotate(5deg);
+       }
+
+       .service-icon {
+           transition: transform 0.4s ease;
+       }
+
+       /* Text Reveal Animation */
+       .reveal-text {
+           animation: textReveal 1s ease-out forwards;
+           opacity: 0;
+           transform: translateY(30px);
+       }
+
+       @keyframes textReveal {
+           to {
+               opacity: 1;
+               transform: translateY(0);
+           }
+       }
+
+       /* Shimmer Effect */
+       .shimmer {
+           background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.3), transparent);
+           background-size: 200% 100%;
+           animation: shimmer 2s infinite;
+       }
+
+       @keyframes shimmer {
+           0% { background-position: -200% 0; }
+           100% { background-position: 200% 0; }
+       }
+
+       /* Gradient Text */
+       .gradient-text {
+           background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 50%, var(--gold) 100%);
+           -webkit-background-clip: text;
+           -webkit-text-fill-color: transparent;
+           background-size: 200% auto;
+           animation: gradientShift 3s ease infinite;
+       }
+
+       @keyframes gradientShift {
+           0%, 100% { background-position: 0% center; }
+           50% { background-position: 100% center; }
+       }
+
+       /* Button Styles */
+       .btn-gold {
+           background: linear-gradient(135deg, var(--gold) 0%, #B8941F 100%);
+           position: relative;
+           overflow: hidden;
+       }
+
+       .btn-gold::before {
+           content: '';
+           position: absolute;
+           top: 0;
+           left: -100%;
+           width: 100%;
+           height: 100%;
+           background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+           transition: left 0.5s;
+       }
+
+       .btn-gold:hover::before {
+           left: 100%;
+       }
+
+       /* Scroll Progress */
+       .scroll-progress {
+           position: fixed;
+           top: 0;
+           right: 0;
+           width: 3px;
+           height: 0%;
+           background: linear-gradient(to bottom, var(--gold), var(--gold-light));
+           z-index: 100;
+           transition: height 0.1s;
+       }
+
+       /* Image Frame */
+       .image-frame {
+           position: relative;
+       }
+
+       .image-frame::before {
+           content: '';
+           position: absolute;
+           inset: -10px;
+           border: 2px solid var(--gold);
+           border-radius: inherit;
+           opacity: 0.5;
+           animation: framePulse 2s ease-in-out infinite;
+       }
+
+       @keyframes framePulse {
+           0%, 100% { transform: scale(1); opacity: 0.5; }
+           50% { transform: scale(1.02); opacity: 0.8; }
+       }
+
+       /* Welcome Section Image */
+       .welcome-img {
+           mask-image: radial-gradient(ellipse at center, black 50%, transparent 100%);
+           -webkit-mask-image: radial-gradient(ellipse at center, black 50%, transparent 100%);
+       }
+   </style>
+</head>
+<body class="text-white">
+
+   <!-- Scroll Progress -->
+   <div class="scroll-progress" id="scrollProgress"></div>
+
+   <!-- Particles Background -->
+   <div class="particles" id="particles"></div>
+
+   <!-- Navigation -->
+   <nav class="fixed top-0 w-full z-50 px-4 py-4">
+       <div class="max-w-6xl mx-auto flex items-center justify-between">
+           <!-- Logo -->
+           <div class="relative logo-container">
+               <div class="logo-ring"></div>
+               <img src="https://raw.githubusercontent.com/alaamnst-collab/Logoo/main/file_00000000fac871f7bc7f55e1b43b2440.png" 
+                    alt="Dr. Kessar Logo" 
+                    class="w-16 h-16 object-contain relative z-10 gold-glow rounded-full">
+           </div>
+           
+           <!-- CTA Button -->
+           <button class="btn-gold px-6 py-2 rounded-full text-sm font-bold text-blue-900 shadow-lg">
+               احجز موعدك
+           </button>
+       </div>
+   </nav>
+
+   <!-- Hero Section -->
+   <section class="min-h-screen flex items-center justify-center px-4 pt-20 relative">
+       <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 items-center">
+           
+           <!-- Text Content -->
+           <div class="text-center md:text-right space-y-6">
+               <div class="reveal-text" style="animation-delay: 0.2s;">
+                   <span class="text-gold-400 text-sm tracking-widest uppercase">عيادة الأسنان المتخصصة</span>
+               </div>
+               
+               <h1 class="reveal-text text-5xl md:text-7xl font-bold leading-tight" style="animation-delay: 0.4s;">
+                   <span class="gradient-text">Dr. Kessar</span>
+                   <br>
+                   <span class="text-white">ابتسامة تليق بك</span>
+               </h1>
+               
+               <p class="reveal-text text-gray-300 text-lg leading-relaxed" style="animation-delay: 0.6s;">
+                   نجمع بين الخبرة الطبية العميقة والتقنيات الحديثة لنمنحك ابتسامة مثالية تجمع بين الصحة والجمال
+               </p>
+               
+               <div class="reveal-text flex flex-wrap gap-4 justify-center md:justify-start" style="animation-delay: 0.8s;">
+                   <button class="btn-gold px-8 py-4 rounded-full font-bold text-blue-900 shadow-2xl flex items-center gap-2">
+                       <span>استشارة مجانية</span>
+                       <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
+                   </button>
+                   <button class="px-8 py-4 rounded-full border-2 border-gold-400 text-gold-400 font-bold hover:bg-gold-400/10 transition">
+                       خدماتنا
+                   </button>
+               </div>
+           </div>
+
+           <!-- Hero Image -->
+           <div class="reveal-text relative" style="animation-delay: 0.6s;">
+               <div class="image-frame rounded-3xl overflow-hidden gold-glow">
+                   <img src="https://github.com/alaamnst-collab/Dr/blob/main/Picsart_26-03-30_03-40-57-539.jpg?raw=true" 
+                        alt="Dr. Kessar" 
+                        class="w-full h-96 object-cover">
+               </div>
+               <!-- Floating Badge -->
+               <div class="absolute -bottom-6 -left-6 bg-gradient-to-br from-gold-400 to-yellow-600 p-4 rounded-2xl shadow-2xl">
+                   <div class="text-blue-900 text-center">
+                       <div class="text-3xl font-bold">15+</div>
+                       <div class="text-xs font-semibold">سنوات خبرة</div>
+                   </div>
+               </div>
+           </div>
+       </div>
+   </section>
+
+   <!-- Welcome Section -->
+   <section class="py-20 px-4 relative">
+       <div class="max-w-4xl mx-auto text-center">
+           <div class="welcome-img mb-8">
+               <img src="https://github.com/alaamnst-collab/Dr/blob/main/Picsart_26-03-30_03-46-36-838.jpg?raw=true" 
+                    alt="Welcome" 
+                    class="w-full max-w-2xl mx-auto rounded-3xl shadow-2xl">
+           </div>
+           <h2 class="text-4xl md:text-5xl font-bold mb-6 gradient-text">مرحباً بكم في عيادتنا</h2>
+           <p class="text-gray-300 text-lg leading-relaxed max-w-2xl mx-auto">
+               حيث يلتقي الإتقان بالرقي، نقدم تجربة علاجية فريدة تجمع بين الراحة والنتائج المبهرة
+           </p>
+       </div>
+   </section>
+
+   <!-- Services Section -->
+   <section class="py-20 px-4">
+       <div class="max-w-6xl mx-auto">
+           <div class="text-center mb-16">
+               <span class="text-gold-400 text-sm tracking-widest uppercase">خدماتنا المتميزة</span>
+               <h2 class="text-4xl md:text-5xl font-bold mt-4 gradient-text">رعاية شاملة لابتسامتك</h2>
+           </div>
+
+           <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+               
+               <!-- Service 1: Dental Exam -->
+               <div class="service-card rounded-3xl p-6 group">
+                   <div class="service-icon mb-4 relative">
+                       <div class="absolute inset-0 bg-gold-400/20 rounded-full blur-xl group-hover:bg-gold-400/40 transition"></div>
+                       <img src="https://github.com/alaamnst-collab/Dr/blob/main/Picsart_26-03-30_03-41-20-477.jpg?raw=true" 
+                            alt="فحص الأسنان" 
+                            class="w-full h-48 object-cover rounded-2xl relative z-10">
+                   </div>
+                   <h3 class="text-xl font-bold mb-2 text-gold-400">فحص الأسنان الشامل</h3>
+                   <p class="text-gray-400 text-sm leading-relaxed">تشخيص دقيق بأحدث التقنيات الرقمية للكشف المبكر عن أي مشاكل</p>
+               </div>
+
+               <!-- Service 2: Water Cleaning -->
+               <div class="service-card rounded-3xl p-6 group">
+                   <div class="service-icon mb-4 relative">
+                       <div class="absolute inset-0 bg-blue-400/20 rounded-full blur-xl group-hover:bg-blue-400/40 transition"></div>
+                       <img src="https://github.com/alaamnst-collab/Dr/blob/main/Picsart_26-03-30_03-41-56-935.jpg?raw=true" 
+                            alt="تنظيف الأسنان" 
+                            class="w-full h-48 object-cover rounded-2xl relative z-10">
+                   </div>
+                   <h3 class="text-xl font-bold mb-2 text-gold-400">التنظيف بالبخاخ المائي</h3>
+                   <p class="text-gray-400 text-sm leading-relaxed">تقنية متطورة للتنظيف العميق دون ألم أو حساسية</p>
+               </div>
+
+               <!-- Service 3: Braces -->
+               <div class="service-card rounded-3xl p-6 group">
+                   <div class="service-icon mb-4 relative">
+                       <div class="absolute inset-0 bg-purple-400/20 rounded-full blur-xl group-hover:bg-purple-400/40 transition"></div>
+                       <img src="https://github.com/alaamnst-collab/Dr/blob/main/Picsart_26-03-30_03-42-55-244.jpg?raw=true" 
+                            alt="تقويم الأسنان" 
+                            class="w-full h-48 object-cover rounded-2xl relative z-10">
+                   </div>
+                   <h3 class="text-xl font-bold mb-2 text-gold-400">تركيب تقويم الأسنان</h3>
+                   <p class="text-gray-400 text-sm leading-relaxed">خيارات متنوعة تناسب جميع الأعمار والحالات</p>
+               </div>
+
+               <!-- Service 4: Clear Aligners -->
+               <div class="service-card rounded-3xl p-6 group">
+                   <div class="service-icon mb-4 relative">
+                       <div class="absolute inset-0 bg-emerald-400/20 rounded-full blur-xl group-hover:bg-emerald-400/40 transition"></div>
+                       <img src="https://github.com/alaamnst-collab/Dr/blob/main/Picsart_26-03-30_03-44-12-548.jpg?raw=true" 
+                            alt="تقويم شفاف" 
+                            class="w-full h-48 object-cover rounded-2xl relative z-10">
+                   </div>
+                   <h3 class="text-xl font-bold mb-2 text-gold-400">تقويم شفاف خاص بك</h3>
+                   <p class="text-gray-400 text-sm leading-relaxed">تصميم مخصص بتقنية 3D لابتسامة مثالية بشكل غير مرئي</p>
+               </div>
+
+               <!-- Service 5: Consultation -->
+               <div class="service-card rounded-3xl p-6 group md:col-span-2 lg:col-span-2">
+                   <div class="flex flex-col md:flex-row gap-6">
+                       <div class="service-icon relative md:w-1/2">
+                           <div class="absolute inset-0 bg-rose-400/20 rounded-full blur-xl group-hover:bg-rose-400/40 transition"></div>
+                           <img src="https://github.com/alaamnst-collab/Dr/blob/main/Picsart_26-03-30_03-45-23-418.jpg?raw=true" 
+                                alt="جلسة محادثة" 
+                                class="w-full h-48 md:h-full object-cover rounded-2xl relative z-10">
+                       </div>
+                       <div class="md:w-1/2 flex flex-col justify-center">
+                           <h3 class="text-2xl font-bold mb-3 text-gold-400">جلسة محادثة شخصية</h3>
+                           <p class="text-gray-400 leading-relaxed mb-4">نستمع لك بعناية، نفهم تطلعاتك، ونصمم خطة علاجية متكاملة تصل بك لأفضل ابتسامة ممكنة</p>
+                           <button class="btn-gold px-6 py-3 rounded-full font-bold text-blue-900 self-start">
+                               احجز جلستك
+                           </button>
+                       </div>
+                   </div>
+               </div>
+
+           </div>
+       </div>
+   </section>
+
+   <!-- CTA Section -->
+   <section class="py-20 px-4 relative overflow-hidden">
+       <div class="absolute inset-0 bg-gradient-to-r from-gold-400/10 to-blue-500/10"></div>
+       <div class="max-w-4xl mx-auto text-center relative z-10">
+           <h2 class="text-4xl md:text-6xl font-bold mb-6 gradient-text">ابدأ رحلتك نحو الابتسامة المثالية</h2>
+           <p class="text-gray-300 text-lg mb-8">موعدك الأول يتضمن استشارة مجانية وفحص شامل</p>
+           
+           <div class="flex flex-col sm:flex-row gap-4 justify-center">
+               <button class="btn-gold px-10 py-5 rounded-full font-bold text-blue-900 text-lg shadow-2xl gold-glow">
+                   احجز موعدك الآن
+               </button>
+               <button class="px-10 py-5 rounded-full border-2 border-white/30 text-white font-bold hover:bg-white/10 transition flex items-center justify-center gap-2">
+                   <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"></path></svg>
+                   0123-456-789
+               </button>
+           </div>
+       </div>
+   </section>
+
+   <!-- Footer -->
+   <footer class="py-12 px-4 border-t border-white/10">
+       <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+           <div class="flex items-center gap-4">
+               <img src="https://raw.githubusercontent.com/alaamnst-collab/Logoo/main/file_00000000fac871f7bc7f55e1b43b2440.png" 
+                    alt="Logo" 
+                    class="w-12 h-12 object-contain">
+               <div>
+                   <div class="font-bold text-gold-400">Dr. Kessar</div>
+                   <div class="text-xs text-gray-400">عيادة الأسنان المتخصصة</div>
+               </div>
+           </div>
+           
+           <div class="flex gap-6 text-sm text-gray-400">
+               <a href="#" class="hover:text-gold-400 transition">الخدمات</a>
+               <a href="#" class="hover:text-gold-400 transition">من نحن</a>
+               <a href="#" class="hover:text-gold-400 transition">تواصل معنا</a>
+           </div>
+           
+           <div class="text-xs text-gray-500">
+               © 2026 جميع الحقوق محفوظة
+           </div>
+       </div>
+   </footer>
+
+   <script>
+       // Create particles
+       const particlesContainer = document.getElementById('particles');
+       for (let i = 0; i < 50; i++) {
+           const particle = document.createElement('div');
+           particle.className = 'particle';
+           particle.style.left = Math.random() * 100 + '%';
+           particle.style.animationDelay = Math.random() * 15 + 's';
+           particle.style.animationDuration = (10 + Math.random() * 10) + 's';
+           particlesContainer.appendChild(particle);
+       }
+
+       // Scroll progress
+       window.addEventListener('scroll', () => {
+           const scrolled = (window.scrollY / (document.documentElement.scrollHeight - window.innerHeight)) * 100;
+           document.getElementById('scrollProgress').style.height = scrolled + '%';
+       });
+
+       // Intersection Observer for reveal animations
+       const observer = new IntersectionObserver((entries) => {
+           entries.forEach(entry => {
+               if (entry.isIntersecting) {
+                   entry.target.style.animationPlayState = 'running';
+               }
+           });
+       });
+
+       document.querySelectorAll('.service-card').forEach((el, i) => {
+           el.style.opacity = '0';
+           el.style.transform = 'translateY(30px)';
+           el.style.transition = `all 0.6s ease ${i * 0.1}s`;
+           observer.observe(el);
+       });
+
+       // Reveal on scroll
+       window.addEventListener('scroll', () => {
+           document.querySelectorAll('.service-card').forEach(el => {
+               const rect = el.getBoundingClientRect();
+               if (rect.top < window.innerHeight * 0.8) {
+                   el.style.opacity = '1';
+                   el.style.transform = 'translateY(0)';
+               }
+           });
+       });
+   </script>
+
+</body>
+</html>
